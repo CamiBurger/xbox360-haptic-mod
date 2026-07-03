@@ -46,7 +46,7 @@ After creating an empty repo on GitHub named `xbox360-haptic-mod`:
 
 ```bash
 # from inside this folder
-git remote add origin https://github.com/YOURNAME/xbox360-haptic-mod.git
+git remote add origin https://github.com/your-actual-username/xbox360-haptic-mod.git
 git branch -M main
 git push -u origin main
 
@@ -54,5 +54,5 @@ git push -u origin main
 ./.github/setup-labels.sh
 ```
 
-Then do a find-and-replace of `YOURNAME` across the repo (it appears in `.github/ISSUE_TEMPLATE/config.yml`) so the links resolve.
+Then do a find-and-replace of `your-actual-username` across the repo (it appears in `.github/ISSUE_TEMPLATE/config.yml`) so the links resolve.
 

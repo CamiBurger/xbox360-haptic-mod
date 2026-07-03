@@ -1,8 +1,8 @@
 blank_issues_enabled: true
 contact_links:
   - name: Open questions overview
-    url: https://github.com/YOURNAME/xbox360-haptic-mod/blob/main/docs/00-open-questions.md
+    url: https://github.com/your-actual-username/xbox360-haptic-mod/blob/main/docs/00-open-questions.md
     about: The six risks that gate the build. Read before opening a measurement issue.
   - name: Build plan
-    url: https://github.com/YOURNAME/xbox360-haptic-mod/blob/main/docs/02-build-plan.md
+    url: https://github.com/your-actual-username/xbox360-haptic-mod/blob/main/docs/02-build-plan.md
     about: Phased checklist. Where does your contribution fit?
