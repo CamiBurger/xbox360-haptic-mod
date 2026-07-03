@@ -1,0 +1,30 @@
+name: "Part update / alternative"
+description: "A BOM part is out of stock, discontinued, or you found a better one."
+title: "[Part] <part name>"
+labels: ["bom"]
+body:
+  - type: input
+    id: part
+    attributes:
+      label: Part affected
+      placeholder: "e.g. Vybronics VG2230001H"
+    validations:
+      required: true
+  - type: dropdown
+    id: reason
+    attributes:
+      label: Reason
+      options:
+        - "Out of stock"
+        - "Discontinued"
+        - "Found a better/cheaper alternative"
+        - "Wrong spec in BOM"
+    validations:
+      required: true
+  - type: textarea
+    id: alternative
+    attributes:
+      label: Suggested alternative + why
+      description: Include key specs (size, resonant freq, Grms, current, driver compatibility) and a source link.
+    validations:
+      required: true

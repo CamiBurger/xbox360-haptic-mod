@@ -1,0 +1,42 @@
+name: "Q6 — Perceived latency"
+description: "Judge felt latency of the measure -> compute -> I2C -> LRA path."
+title: "[Q6] Latency check"
+labels: ["open-question", "firmware", "phase-3"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Closing [Q6](../blob/main/docs/00-open-questions.md#q6--latency).
+        The translation adds delay vs. a game's intended timing. LRAs respond faster than ERMs, which helps — but this needs a felt/measured check.
+  - type: input
+    id: loop-rate
+    attributes:
+      label: Firmware loop cadence
+      placeholder: "e.g. duty measured + RTP written every ~2 ms"
+    validations:
+      required: true
+  - type: input
+    id: measured-latency
+    attributes:
+      label: Measured end-to-end latency (if measured)
+      description: e.g. time from input signal edge to LRA motion on a scope / high-speed capture.
+      placeholder: "e.g. ~8 ms"
+    validations:
+      required: false
+  - type: dropdown
+    id: felt
+    attributes:
+      label: Felt latency on a sharp event (single gunshot)
+      options:
+        - "Imperceptible"
+        - "Slight but acceptable"
+        - "Noticeable — needs work"
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes / test conditions
+      description: Which game, which effect, wired or wireless, etc.
+    validations:
+      required: false

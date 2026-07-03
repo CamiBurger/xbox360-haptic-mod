@@ -1,0 +1,59 @@
+name: "Q3 — RTP drives LRA at correct frequency"
+description: "Verify the driver, once calibrated, produces a clean resonant waveform in RTP mode."
+title: "[Q3] RTP + calibration on <driver> / <LRA>"
+labels: ["open-question", "calibration", "phase-1"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Closing [Q3](../blob/main/docs/00-open-questions.md#q3--will-rtp-amplitude-writes-actually-drive-the-lra-at-the-right-frequency).
+        A TI E2E report shows RTP producing the wrong frequency / self-cancelling when the driver isn't calibrated to the actuator. RTP sends amplitude only — the driver must already know the LRA's rated voltage and resonant frequency.
+  - type: input
+    id: pair
+    attributes:
+      label: Driver + LRA pair
+      placeholder: "e.g. DA7280 + Vybronics VG2230001H (70 Hz)"
+    validations:
+      required: true
+  - type: dropdown
+    id: cal-method
+    attributes:
+      label: Calibration method used
+      options:
+        - "Driver auto-calibration routine with LRA attached"
+        - "Loaded manufacturer config (e.g. Vybronics DA728x config file)"
+        - "Manual register set (rated voltage / resonant freq)"
+    validations:
+      required: true
+  - type: input
+    id: measured-freq
+    attributes:
+      label: Measured output frequency at a mid RTP value
+      description: Should be near the LRA's rated resonant frequency.
+      placeholder: "e.g. 71 Hz (expected 70 Hz)"
+    validations:
+      required: true
+  - type: dropdown
+    id: clean
+    attributes:
+      label: Is the output a clean sine (not cancelling / not doubled)?
+      options:
+        - "Yes — clean resonant sine"
+        - "No — wrong frequency"
+        - "No — outputs cancel at low amplitude"
+        - "Other (describe below)"
+    validations:
+      required: true
+  - type: textarea
+    id: registers
+    attributes:
+      label: Final register / config values
+      description: Paste the calibration values so others can reuse them for this pair.
+    validations:
+      required: true
+  - type: textarea
+    id: trace
+    attributes:
+      label: Scope trace of the output
+    validations:
+      required: false

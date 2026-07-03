@@ -1,0 +1,52 @@
+name: "Q4 — Power / current budget"
+description: "Confirm the controller's 3V rail can source the added load."
+title: "[Q4] Current budget on <controller model/rev>"
+labels: ["open-question", "power", "phase-0"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Closing [Q4](../blob/main/docs/00-open-questions.md#q4--can-the-controllers-3v-rail-source-the-lra--driver--mcu-current).
+        Two high-G LRAs + two drivers + MCU is a meaningful load. The stock ERMs drew current too, so there's headroom — this quantifies it.
+  - type: input
+    id: lra-current
+    attributes:
+      label: Per-LRA current (rated / measured)
+      placeholder: "e.g. ~100 mA rated, measured ~80 mA at full drive"
+    validations:
+      required: true
+  - type: input
+    id: driver-current
+    attributes:
+      label: Driver quiescent + active current (each)
+    validations:
+      required: true
+  - type: input
+    id: mcu-current
+    attributes:
+      label: ATtiny85 active current
+    validations:
+      required: true
+  - type: input
+    id: worst-case
+    attributes:
+      label: Worst-case total (2x LRA + 2x driver + MCU)
+    validations:
+      required: true
+  - type: input
+    id: stock-current
+    attributes:
+      label: Stock dual-ERM current the rail already tolerated
+      description: For comparison — measure or cite.
+    validations:
+      required: true
+  - type: dropdown
+    id: verdict
+    attributes:
+      label: Verdict
+      options:
+        - "Comfortable headroom"
+        - "Marginal — mitigation needed (reservoir cap / one LRA at a time)"
+        - "Over budget — needs rework"
+    validations:
+      required: true

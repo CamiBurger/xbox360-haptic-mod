@@ -1,0 +1,34 @@
+name: "Bug / correction"
+description: "A technical claim in the docs or firmware is wrong, or something doesn't work as written."
+title: "[Fix] <short description>"
+labels: ["correction"]
+body:
+  - type: markdown
+    attributes:
+      value: "Corrections to technical claims should cite a datasheet or your own measurement."
+  - type: input
+    id: location
+    attributes:
+      label: Where is it?
+      placeholder: "e.g. docs/03-signal-theory.md, the LRA rise-time claim / firmware curveLow()"
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What's wrong
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence
+      description: Datasheet page, measurement, or reproduction steps.
+    validations:
+      required: true
+  - type: textarea
+    id: fix
+    attributes:
+      label: Proposed fix
+    validations:
+      required: false

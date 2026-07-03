@@ -1,0 +1,53 @@
+name: "Build log / results"
+description: "Report a full or partial build attempt — successes AND failures."
+title: "[Build] <phase> on <controller model/rev>"
+labels: ["build-log"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Negative results are valuable here. If something bricked a controller or a driver, please say so.
+  - type: input
+    id: model
+    attributes:
+      label: Controller model / board revision
+    validations:
+      required: true
+  - type: dropdown
+    id: phase
+    attributes:
+      label: Which build phase?
+      options:
+        - "Phase 0 — measure & decide"
+        - "Phase 1 — bench prototype"
+        - "Phase 2 — signal interface prototype"
+        - "Phase 3 — integrate into controller"
+        - "Phase 4 — fit & finish"
+        - "Phase 5 — document"
+    validations:
+      required: true
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What you did and what happened
+    validations:
+      required: true
+  - type: textarea
+    id: parts
+    attributes:
+      label: Parts used (deviations from the BOM)
+    validations:
+      required: false
+  - type: textarea
+    id: feel
+    attributes:
+      label: How does it feel? (if you got that far)
+      description: Single gunshot kick, rumble-strip brrrt, general intensity. Compared to stock and/or a DualSense.
+    validations:
+      required: false
+  - type: textarea
+    id: media
+    attributes:
+      label: Photos / scope traces / video
+    validations:
+      required: false

@@ -1,0 +1,11 @@
+# Build artifacts
+*.hex
+*.elf
+*.o
+build/
+# OS cruft
+.DS_Store
+Thumbs.db
+# Editor
+.vscode/
+*.swp

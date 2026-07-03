@@ -1,0 +1,46 @@
+name: "Q5 — Physical fit"
+description: "Confirm the LRA fits the stock motor cavity / grip volume."
+title: "[Q5] Fit check on <controller model/rev> with <LRA>"
+labels: ["open-question", "mechanical", "phase-0"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Closing [Q5](../blob/main/docs/00-open-questions.md#q5--physical-fit).
+        The recommended high-G LRA (VG2230001H) is 22×30 mm — bigger than a stock coin ERM.
+  - type: input
+    id: lra
+    attributes:
+      label: LRA under test (dimensions)
+      placeholder: "e.g. VG2230001H, 22 x 30 mm"
+    validations:
+      required: true
+  - type: input
+    id: pocket
+    attributes:
+      label: Stock motor pocket dimensions
+    validations:
+      required: true
+  - type: input
+    id: grip-volume
+    attributes:
+      label: Free grip volume available
+    validations:
+      required: true
+  - type: dropdown
+    id: fits
+    attributes:
+      label: Does it fit?
+      options:
+        - "Drops into stock pocket"
+        - "Fits elsewhere in grip with relocation"
+        - "Requires shell modification"
+        - "Does not fit — fell back to 10 mm coin LRA"
+    validations:
+      required: true
+  - type: textarea
+    id: photos
+    attributes:
+      label: Photos of the fit / mounting
+    validations:
+      required: false

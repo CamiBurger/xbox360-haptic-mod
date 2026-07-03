@@ -1,0 +1,41 @@
+name: "Q2 — Two drivers on one I2C bus"
+description: "Confirm how to independently address two haptic drivers (Hole #2)."
+title: "[Q2] Dual-driver addressing with <driver part>"
+labels: ["open-question", "hardware", "hole-2", "phase-0"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Closing [Q2](../blob/main/docs/00-open-questions.md#q2--can-two-haptic-drivers-share-the-attiny85s-one-i2c-bus-hole-2).
+        The DRV2605L has one fixed address (0x5A); two collide. We need independent control of two LRAs.
+  - type: input
+    id: driver
+    attributes:
+      label: Driver part / breakout under test
+      placeholder: "e.g. SparkFun DA7280 Qwiic breakout"
+    validations:
+      required: true
+  - type: dropdown
+    id: approach
+    attributes:
+      label: Addressing approach verified
+      options:
+        - "Two selectable I2C addresses (preferred)"
+        - "Two fixed-address drivers behind a TCA9548A mux"
+        - "Single driver / single channel (loses low/high distinction)"
+    validations:
+      required: true
+  - type: input
+    id: addresses
+    attributes:
+      label: Address(es) confirmed
+      placeholder: "e.g. 0x4A and 0x4B via ADDR pin, per datasheet p.X"
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence
+      description: Datasheet page reference and/or an I2C scan showing both devices responding.
+    validations:
+      required: true

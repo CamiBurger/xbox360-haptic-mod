@@ -1,0 +1,72 @@
+name: "Q1 — Stock rumble signal measurement"
+description: "Scope the stock 360 motor pads and report what the signal actually is (Hole #1)."
+title: "[Q1] Stock signal on <controller model/rev>"
+labels: ["open-question", "measurement", "hole-1", "phase-0"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Closing [Q1](../blob/main/docs/00-open-questions.md#q1--what-does-the-stock-rumble-signal-actually-look-like-at-the-tap-point-hole-1).
+        The whole translation plan assumes a clean, ground-referenced PWM. This issue verifies that on a real board.
+        **Do this on a sacrificial controller.**
+  - type: input
+    id: model
+    attributes:
+      label: Controller model / board revision
+      description: Model number and any board silkscreen revision you can find.
+      placeholder: "e.g. Model 1403, board rev ..."
+    validations:
+      required: true
+  - type: dropdown
+    id: switched-leg
+    attributes:
+      label: Which motor leg is switched?
+      options:
+        - "High-side (motor sits near +rail, other leg chopped)"
+        - "Low-side (one leg to switched-ground, ground-referenced)"
+        - "Unsure / need help interpreting"
+    validations:
+      required: true
+  - type: input
+    id: idle-voltage
+    attributes:
+      label: Idle voltage of each motor terminal
+      placeholder: "e.g. term A ~3.0V, term B ~0V at rest"
+    validations:
+      required: true
+  - type: input
+    id: carrier-freq
+    attributes:
+      label: PWM carrier frequency
+      placeholder: "e.g. ~20 kHz"
+    validations:
+      required: true
+  - type: input
+    id: duty-range
+    attributes:
+      label: Duty-cycle range observed (min rumble to max)
+      placeholder: "e.g. ~5% to ~95%"
+    validations:
+      required: true
+  - type: input
+    id: spike
+    attributes:
+      label: Back-EMF spike amplitude at switch-off
+      description: Peak voltage seen when the drive transistor opens.
+      placeholder: "e.g. +5V spike above rail"
+    validations:
+      required: true
+  - type: textarea
+    id: traces
+    attributes:
+      label: Scope traces
+      description: Drag in screenshots. Label channels and note scope ground reference.
+    validations:
+      required: true
+  - type: textarea
+    id: recommendation
+    attributes:
+      label: Implied level-shift/protect topology
+      description: Based on what you saw, what interface stage does the ATtiny85 need? (transistor re-reference / opto / simple divider+clamp)
+    validations:
+      required: false
